@@ -1,0 +1,6 @@
+# WordPress policy plus a wider window of recent versions.
+# See docs/workshop/05-code-style.md, section 4.1. Review every six months.
+extends @wordpress/browserslist-config
+baseline widely available
+last 2 Samsung versions
+Firefox ESR

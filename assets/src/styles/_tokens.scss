@@ -1,0 +1,177 @@
+/*
+ * Design tokens for every Fluko plugin. Copied into a plugin at build time,
+ * never linked across plugins. Custom properties only, nothing on :root, so
+ * the tokens cannot collide with the theme, the admin or other plugins.
+ *
+ * Source of truth is the vitaliihura.com design system: frontend/src/app/site.css
+ * and globals.css of the site repository, plus ui-kit/kit.css for dense working
+ * screens. When they disagree, site.css wins. See docs/fluko/10-design.md.
+ *
+ * No cascade layers: unlayered theme CSS would beat any layered rule. Admin
+ * selectors start from .fluko-admin; storefront selectors keep mode checks in
+ * :where() and weigh at most two classes (docs/fluko/10-design.md, section 4).
+ *
+ * Three groups:
+ * - brand: primitives of the site, components never read them directly;
+ * - admin: semantics of Fluko screens in the admin, built on the brand layer;
+ * - storefront: per mode values, declared in the plugin storefront.css.
+ */
+:where(.fluko-admin, [data-fluko-style]) {
+    --fluko-brand-orange: #ff4a1c;
+    --fluko-brand-orange-hover: #e63a0e;
+    --fluko-brand-orange-soft: #ffe7df;
+    /* Orange for small text and links on white, 5.57:1. Buttons keep #ff4a1c. */
+    --fluko-brand-orange-ink: #c2330c;
+    --fluko-brand-paper: #ffffff;
+    --fluko-brand-paper-soft: #f3f3f1;
+    --fluko-brand-ink: #121212;
+    --fluko-brand-ink-2: #4a4a4a;
+    --fluko-brand-mute: #6f6f6b;
+    --fluko-brand-line: #e6e6e2;
+    /*
+     * Field and checkbox border, 3.47:1 on white (WCAG 1.4.11). Darker than
+     * the site ui-kit #cfcfca on purpose, hover goes darker still.
+     */
+    --fluko-brand-line-strong: #8a8a86;
+    --fluko-brand-line-hover: #4a4a4a;
+    /* Placeholder 5.05:1 on white (WCAG 1.4.3), same as mute. */
+    --fluko-brand-placeholder: #6f6f6b;
+    --fluko-brand-night: #161616;
+    --fluko-brand-night-2: #262626;
+    /* Muted text on #161616 only (5.22:1); on #262626 use night-text-2. */
+    --fluko-brand-night-mute: #8a8a86;
+    --fluko-brand-night-text-2: rgb(255 255 255 / 0.7);
+    --fluko-brand-error: #b42318;
+    --fluko-brand-error-soft: #fde8e6;
+    --fluko-brand-error-on-night: #ff9b8f;
+    /* Status colours fail contrast as text on white: dots, icons and fills only. */
+    --fluko-brand-ok: #1db46e;
+    --fluko-brand-ok-soft: #e3f6ec;
+    --fluko-brand-warn: #e8a317;
+
+    --fluko-brand-radius-pill: 999px;
+    --fluko-brand-radius-card: 26px;
+    --fluko-brand-radius-field: 12px;
+    --fluko-brand-radius-dark: 48px;
+    --fluko-brand-radius-dark-compact: 30px;
+    --fluko-brand-radius-small: 5px;
+
+    --fluko-brand-font-display: "Fluko Unbounded", "Arial Black", sans-serif;
+    --fluko-brand-font-text: "Fluko Inter", system-ui, sans-serif;
+    /* Owner decision: white text on orange stays, Unbounded 500 as on the site. */
+    --fluko-brand-button-size: 17px;
+    --fluko-brand-button-size-compact: 15px;
+    --fluko-brand-button-weight: 500;
+
+    --fluko-brand-shadow-button: 0 12px 28px rgb(255 74 28 / 0.28);
+    --fluko-brand-shadow-hover: 0 30px 60px rgb(18 18 18 / 0.12);
+    --fluko-brand-shadow-modal: 0 30px 80px rgb(0 0 0 / 0.35);
+    --fluko-brand-focus-ring: 0 0 0 3px rgb(255 74 28 / 0.16);
+    --fluko-brand-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --fluko-brand-duration: 0.3s;
+    --fluko-brand-lift: -6px;
+}
+
+/*
+ * Fluko screens in the admin follow the site design system at the density of
+ * the site ui-kit. WooCommerce gateway settings are not Fluko screens and stay
+ * native.
+ */
+:where(.fluko-admin) {
+    --fluko-admin-bg: var(--fluko-brand-paper);
+    --fluko-admin-surface: var(--fluko-brand-paper);
+    --fluko-admin-surface-soft: var(--fluko-brand-paper-soft);
+    --fluko-admin-text: var(--fluko-brand-ink);
+    --fluko-admin-text-2: var(--fluko-brand-ink-2);
+    --fluko-admin-text-muted: var(--fluko-brand-mute);
+    --fluko-admin-line: var(--fluko-brand-line);
+    --fluko-admin-radius: var(--fluko-brand-radius-card);
+    /* Blocks inside a card and tiles inside a meta box. */
+    --fluko-admin-radius-inner: 18px;
+    --fluko-admin-radius-tile: 14px;
+    --fluko-admin-side-width: 340px;
+    --fluko-admin-gap: 16px;
+
+    --fluko-admin-space-1: 4px;
+    --fluko-admin-space-2: 8px;
+    --fluko-admin-space-3: 12px;
+    --fluko-admin-space-4: 16px;
+    --fluko-admin-space-5: 24px;
+    --fluko-admin-space-6: 32px;
+    --fluko-admin-space-7: 48px;
+
+    --fluko-admin-font-size-xxs: 12px;
+    --fluko-admin-font-size-xs: 12.5px;
+    --fluko-admin-font-size-sm: 13px;
+    --fluko-admin-font-size-base: 15px;
+    --fluko-admin-font-size-md: 16px;
+    --fluko-admin-font-size-lg: 18px;
+    --fluko-admin-font-size-xl: 24px;
+    --fluko-admin-font-mono: Consolas, Monaco, monospace;
+
+    /* Fields and controls, values of the site ui-kit. */
+    --fluko-admin-field-height: 42px;
+    --fluko-admin-field-height-sm: 36px;
+    --fluko-admin-field-padding: 9px 12px;
+    --fluko-admin-field-radius: var(--fluko-brand-radius-field);
+    --fluko-admin-field-border: var(--fluko-brand-line-strong);
+    --fluko-admin-field-border-hover: var(--fluko-brand-line-hover);
+    --fluko-admin-field-placeholder: var(--fluko-brand-placeholder);
+    --fluko-admin-control-height-xs: 34px;
+    --fluko-admin-check-size: 18px;
+    --fluko-admin-check-radius: var(--fluko-brand-radius-small);
+
+    --fluko-admin-focus: var(--fluko-brand-orange);
+    --fluko-admin-focus-width: 2.5px;
+    --fluko-admin-focus-offset: 3px;
+    --fluko-admin-focus-ring: var(--fluko-brand-focus-ring);
+
+    --fluko-admin-success: var(--fluko-brand-ok);
+    --fluko-admin-success-surface: var(--fluko-brand-ok-soft);
+    --fluko-admin-warning: var(--fluko-brand-warn);
+    --fluko-admin-warning-surface: #fdf3dc;
+    --fluko-admin-danger: var(--fluko-brand-error);
+    --fluko-admin-danger-surface: var(--fluko-brand-error-soft);
+
+    --fluko-admin-skeleton-base: #e8e8e5;
+    --fluko-admin-skeleton-shine: #f3f3f1;
+    --fluko-admin-shadow-hover: var(--fluko-brand-shadow-hover);
+    --fluko-admin-shadow-float: 0 18px 40px rgb(18 18 18 / 0.22);
+    --fluko-admin-shadow-modal: var(--fluko-brand-shadow-modal);
+    --fluko-admin-backdrop: rgb(18 18 18 / 0.48);
+    --fluko-admin-dialog-width: 820px;
+    --fluko-admin-duration: var(--fluko-brand-duration);
+    --fluko-admin-ease: var(--fluko-brand-ease);
+    --fluko-admin-lift: var(--fluko-brand-lift);
+
+    --fluko-admin-hero-bg: var(--fluko-brand-night);
+    --fluko-admin-hero-surface: var(--fluko-brand-night-2);
+    --fluko-admin-hero-text: #ffffff;
+    --fluko-admin-hero-text-muted: var(--fluko-brand-night-mute);
+    --fluko-admin-hero-error: var(--fluko-brand-error-on-night);
+    --fluko-admin-hero-line: rgb(255 255 255 / 0.14);
+    --fluko-admin-hero-radius: var(--fluko-brand-radius-dark-compact);
+    --fluko-admin-hero-title-size: 28px;
+
+    --fluko-admin-button-height: 44px;
+    --fluko-admin-button-size: var(--fluko-brand-button-size-compact);
+    --fluko-admin-button-weight: var(--fluko-brand-button-weight);
+    --fluko-admin-button-bg: var(--fluko-brand-orange);
+    --fluko-admin-button-bg-hover: var(--fluko-brand-orange-hover);
+    --fluko-admin-button-text: #ffffff;
+    --fluko-admin-button-shadow: var(--fluko-brand-shadow-button);
+    --fluko-admin-link: var(--fluko-brand-orange-ink);
+}
+
+@media (max-width: 782px) {
+    :where(.fluko-admin) {
+        --fluko-admin-hero-title-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.fluko-admin) {
+        --fluko-admin-duration: 0s;
+        --fluko-admin-lift: 0px;
+    }
+}

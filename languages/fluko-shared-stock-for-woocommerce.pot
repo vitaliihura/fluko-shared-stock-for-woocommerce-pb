@@ -1,0 +1,782 @@
+# Copyright (C) 2026 Vitalii Hura
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluko Shared Stock for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fluko-shared-stock-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T12:42:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: fluko-shared-stock-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: fluko-shared-stock-for-woocommerce.php
+msgid "Fluko Shared Stock for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: fluko-shared-stock-for-woocommerce.php
+msgid "https://github.com/vitaliihura/fluko-shared-stock-for-woocommerce-pb"
+msgstr ""
+
+#. Description of the plugin
+#: fluko-shared-stock-for-woocommerce.php
+msgid "Sell single items and packs from one shared stock in WooCommerce."
+msgstr ""
+
+#. Author of the plugin
+#: fluko-shared-stock-for-woocommerce.php
+msgid "Vitalii Hura"
+msgstr ""
+
+#. Author URI of the plugin
+#: fluko-shared-stock-for-woocommerce.php
+msgid "https://vitaliihura.com"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:101
+msgid "Stock management is off in WooCommerce, so shared stock does not work. Turn on \"Enable stock management\"."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:103
+msgid "WooCommerce does not hold stock for unpaid orders. Two buyers who pay at the same moment can both get the last item. Set \"Hold stock (minutes)\" to 60, for example."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:107
+msgid "Products are translated with Polylang. Add every translation of a product to the same shared stock, otherwise sales of that translation are not counted."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:108
+msgid "Products are translated on this site. Sales of a translated product do not reach the shared stock, so use it only for products without translations."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:122
+msgid "Open inventory settings"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:141
+#: src/Admin/ProductPanel.php:120
+#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:120
+msgid "Shared stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:142
+msgid "One quantity for a product you sell as single items and in packs. Every sale updates all of them."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:145
+#: src/Admin/PoolsTab.php:152
+msgid "Add shared stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:151
+msgid "No shared stock yet. Add one and choose the products that sell from it."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:159
+#: src/Admin/PoolsTab.php:185
+#: src/Admin/PoolsTab.php:271
+msgid "Name"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:162
+msgid "Search"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:166
+msgid "Nothing found with this name."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:186
+#: src/Admin/PoolsTab.php:289
+#: src/Admin/PoolsTab.php:291
+msgid "Products"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:187
+msgid "Quantity"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:188
+#: src/Kernel/Admin/Diagnostics.php:110
+msgid "Status"
+msgstr ""
+
+#. translators: %d: number of products.
+#: src/Admin/PoolsTab.php:202
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/PoolsTab.php:208
+msgid "No products"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:210
+msgid "Out of stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:212
+msgid "Some packs sold out"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:214
+msgid "In stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:233
+msgid "Pages"
+msgstr ""
+
+#. translators: 1: first row on the page, 2: last row on the page, 3: number of rows.
+#: src/Admin/PoolsTab.php:237
+#, php-format
+msgid "%1$d to %2$d of %3$s"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:242
+msgid "Previous"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:245
+msgid "Next"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:266
+msgid "New shared stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:266
+msgid "Edit shared stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:267
+msgid "Back to the list"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:273
+msgid "Only you see it, for example \"Orange juice 0.5 l\"."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:276
+msgid "Quantity in single items"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:281
+msgid "Leave empty to take the current stock of the single item."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:282
+msgid "Sales made while this page is open stay counted."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:290
+msgid "Add the single item and every pack: variations of one product, separate products or both."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:300
+msgid "Add a product or variation"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:302
+msgid "Type a name or SKU"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:304
+msgid "Its own stock is replaced by the shared one when you save."
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/PoolsTab.php:310
+#: src/Admin/PoolsTab.php:311
+msgid "All changes saved"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/PoolsTab.php:311
+#, php-format
+msgid "Unsaved changes: %d"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/PoolsTab.php:311
+msgid "Not saved yet"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/PoolsTab.php:312
+#: src/Kernel/Admin/Diagnostics.php:121
+#: src/Kernel/Admin/Diagnostics.php:219
+msgid "Save"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:318
+msgid "How it counts"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:320
+msgid "With 17 bottles in stock the shop sells 17 single bottles or 1 pack of 12. After that pack is sold, 5 bottles are left."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:321
+msgid "You can change the quantity here or in the stock field of the single item. The stock of packs is always calculated."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:322
+msgid "An order remembers its pack size. If you change the size later, a return still brings back what was sold."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:327
+#: src/Admin/PoolsTab.php:369
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:328
+msgid "The products stay in the shop with the stock they have now and stop affecting each other."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:331
+msgid "Remove this shared stock? This cannot be undone."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:331
+msgid "Remove shared stock"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:359
+msgid "Single item"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:362
+msgid "Items in a pack"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:366
+msgid "Can be sold"
+msgstr ""
+
+#: src/Admin/PoolsTab.php:402
+msgid "This stock is being updated by an order right now. Save once more."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:408
+msgid "Shared stock saved, the products are updated."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:421
+msgid "This shared stock was removed in the meantime."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:425
+msgid "Enter a name."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:429
+msgid "Enter the quantity as a number."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:433
+msgid "Add at least one product."
+msgstr ""
+
+#. translators: %s: product name.
+#: src/Admin/PoolsTab.php:439
+#, php-format
+msgid "%s: enter how many items are in a pack."
+msgstr ""
+
+#. translators: %s: product name.
+#: src/Admin/PoolsTab.php:446
+#, php-format
+msgid "%s already belongs to another shared stock."
+msgstr ""
+
+#. translators: %s: product name.
+#: src/Admin/PoolsTab.php:448
+#, php-format
+msgid "%s has no stock of its own. For a variable product add its variations."
+msgstr ""
+
+#. translators: %s: product number.
+#: src/Admin/PoolsTab.php:450
+#, php-format
+msgid "Product %s no longer exists."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:466
+msgid "Shared stock removed. The products kept their stock."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:469
+msgid "This stock is being updated by an order right now. Try once more."
+msgstr ""
+
+#: src/Admin/PoolsTab.php:479
+#: src/Kernel/Admin/Diagnostics.php:483
+#: src/Kernel/Health/ErrorNotice.php:106
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/ProductPanel.php:75
+msgid "Share this stock with packs or other products"
+msgstr ""
+
+#: src/Admin/ProductPanel.php:90
+msgid "Shared stock:"
+msgstr ""
+
+#: src/Admin/ProductPanel.php:95
+msgid "A new quantity here changes the stock of all packs."
+msgstr ""
+
+#. translators: 1: quantity in stock, 2: number of items in a pack.
+#: src/Admin/ProductPanel.php:98
+#, php-format
+msgid "The quantity is calculated: %1$s in stock, %2$s in a pack."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:54
+#: src/Admin/SettingsPage.php:55
+msgid "Fluko Shared Stock"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:114
+msgid "You are not allowed to open this page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:121
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:122
+msgid "Diagnostics"
+msgstr ""
+
+#. translators: %s: plugin version.
+#: src/Admin/SettingsPage.php:133
+#, php-format
+msgid "version %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:136
+msgid "Shared Stock"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:137
+msgid "One stock for single items and packs."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:140
+#: src/Kernel/Health/SiteHealth.php:129
+msgid "Safe mode"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:148
+msgid "Plugin sections"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:183
+msgid "Saved."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:191
+msgid "Delete all plugin data and logs when the plugin is deleted"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:196
+msgid "General"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:197
+msgid "Products keep their stock in any case. Only the shared stocks and the log of the plugin are deleted."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:208
+msgid "Save changes"
+msgstr ""
+
+#: src/Api/StatusController.php:54
+msgid "The status could not be read."
+msgstr ""
+
+#. translators: 1: product name, 2: number of items
+#: src/Infrastructure/WooCommerce/CartGuard.php:60
+#, php-format
+msgid "You cannot add that amount of \"%1$s\" to the cart: together with the items already in your cart only %2$s more can be ordered."
+msgstr ""
+
+#. translators: 1: product names, 2: number of single items in the cart, 3: number of single items in stock.
+#: src/Infrastructure/WooCommerce/CartGuard.php:96
+#, php-format
+msgid "Not enough stock for %1$s: your cart needs %2$s single items, only %3$s are left. Please reduce the quantity."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:90
+msgid "There is no log for this day."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:115
+msgid "Logging and alerts"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:116
+msgid "Errors and warnings are always logged. Debug logging also records successful steps and switches itself off."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:126
+#: src/Kernel/Admin/Diagnostics.php:228
+msgid "Recent errors"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:131
+msgid "Log"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:146
+#: src/Kernel/Admin/Diagnostics.php:158
+msgid "Safe mode is on"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:146
+msgid "Set in wp-config.php. Storefront features are off until the constant is removed."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:152
+msgid "Safe mode is off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:152
+msgid "No repeated errors, every feature runs."
+msgstr ""
+
+#. translators: 1: date and time, 2: where the errors happened
+#: src/Kernel/Admin/Diagnostics.php:163
+#, php-format
+msgid "Since %1$s after repeated errors in %2$s. Storefront features are off."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:172
+msgid "Turn it off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:182
+#: src/Kernel/Admin/Diagnostics.php:315
+#: src/Kernel/Health/SiteHealth.php:132
+msgid "Debug logging"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:183
+msgid "Errors and warnings are always logged. Debug logging also records successful steps and switches itself off. Keys and card data are never written."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:191
+msgid "Apply"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:202
+msgid "Error digest"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:203
+msgid "One email a day when critical errors happen, nothing on quiet days."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:210
+msgid "Send the digest"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:213
+msgid "Email"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:229
+msgid "Errors and warnings of the plugin itself, the latest first."
+msgstr ""
+
+#. translators: %d: number of entries the list keeps.
+#: src/Kernel/Admin/Diagnostics.php:232
+#, php-format
+msgid "The list keeps the last %d, a repeat raises the count of its entry."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:245
+msgid "Safe mode is on, set in wp-config.php."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:251
+msgid "The plugin runs normally."
+msgstr ""
+
+#. translators: 1: date and time, 2: where the errors happened
+#: src/Kernel/Admin/Diagnostics.php:260
+#, php-format
+msgid "Safe mode is on since %1$s after repeated errors in %2$s. Storefront features are off."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:269
+msgid "Turn safe mode off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:282
+msgid "Send one email a day when critical errors happen"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:285
+msgid "Send to"
+msgstr ""
+
+#. translators: %s: date and time
+#: src/Kernel/Admin/Diagnostics.php:302
+#: src/Kernel/Health/SiteHealth.php:118
+#, php-format
+msgid "On until %s"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:308
+#: src/Kernel/Health/SiteHealth.php:121
+#: src/Kernel/Health/SiteHealth.php:130
+msgid "Off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:309
+msgid "On for 1 hour"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:310
+msgid "On for 24 hours"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:311
+msgid "On for 7 days"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:317
+#: src/Kernel/Health/SiteHealth.php:115
+msgid "On, set in wp-config.php"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:337
+msgid "No errors or warnings so far."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:354
+#: src/Kernel/Admin/Diagnostics.php:363
+msgid "Time"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:355
+#: src/Kernel/Admin/Diagnostics.php:364
+msgid "Level"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:356
+#: src/Kernel/Admin/Diagnostics.php:365
+msgid "Message"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:357
+#: src/Kernel/Admin/Diagnostics.php:366
+msgid "Times"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:371
+msgid "Pages of recent errors"
+msgstr ""
+
+#. translators: 1: first entry on the page, 2: last entry on the page, 3: number of entries.
+#: src/Kernel/Admin/Diagnostics.php:375
+#, php-format
+msgid "Entries %1$d to %2$d of %3$d"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:381
+msgid "Newer"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:384
+msgid "Older"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:392
+msgid "Clear the list"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:409
+msgid "The log is kept by WooCommerce."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:411
+msgid "Open WooCommerce logs"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:420
+msgid "The log is empty."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:433
+msgid "Day"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:439
+msgid "Show"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:440
+msgid "Download"
+msgstr ""
+
+#. translators: 1: plugin name, 2: technical error message
+#: src/Kernel/BootFailure.php:30
+#, php-format
+msgid "%1$s could not start and is switched off. The rest of the site keeps working. Error: %2$s"
+msgstr ""
+
+#. translators: 1: site name, 2: plugin name
+#: src/Kernel/Health/ErrorDigest.php:79
+#, php-format
+msgid "[%1$s] %2$s reported critical errors"
+msgstr ""
+
+#. translators: 1: plugin name, 2: number of errors, 3: list of errors, 4: link to the diagnostics screen
+#: src/Kernel/Health/ErrorDigest.php:86
+#, php-format
+msgid ""
+"%1$s logged %2$d critical error in the last day.\n"
+"\n"
+"%3$s\n"
+"\n"
+"Details and the log: %4$s"
+msgid_plural ""
+"%1$s logged %2$d critical errors in the last day.\n"
+"\n"
+"%3$s\n"
+"\n"
+"Details and the log: %4$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name, 2: number of errors, 3: latest error message
+#: src/Kernel/Health/ErrorNotice.php:79
+#, php-format
+msgid "%1$s logged %2$d error in the last 24 hours. Latest: %3$s"
+msgid_plural "%1$s logged %2$d errors in the last 24 hours. Latest: %3$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Kernel/Health/ErrorNotice.php:93
+#: src/Kernel/Health/ErrorNotice.php:126
+#: src/Kernel/Health/SiteHealth.php:98
+msgid "Open diagnostics"
+msgstr ""
+
+#: src/Kernel/Health/ErrorNotice.php:95
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/ErrorNotice.php:119
+#, php-format
+msgid "%s is in safe mode after repeated errors. Its storefront features are off, the rest of the site works. Check the diagnostics, fix the cause and turn safe mode off."
+msgstr ""
+
+#: src/Kernel/Health/ErrorNotice.php:137
+msgid "Debug logging is on, set in wp-config.php."
+msgstr ""
+
+#. translators: %s: date and time
+#: src/Kernel/Health/ErrorNotice.php:141
+#, php-format
+msgid "Debug logging is on until %s."
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/SiteHealth.php:69
+#, php-format
+msgid "%s reports no errors"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/SiteHealth.php:71
+#, php-format
+msgid "%s reported errors in the last 24 hours"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/SiteHealth.php:73
+#, php-format
+msgid "%s reported warnings in the last 24 hours"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:76
+msgid "The plugin keeps its own log of errors and warnings."
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:79
+msgid "Safe mode is on: storefront features are off until the cause is fixed and safe mode is turned off on the diagnostics screen."
+msgstr ""
+
+#. translators: %s: error message
+#: src/Kernel/Health/SiteHealth.php:85
+#, php-format
+msgid "Latest: %s"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:127
+msgid "Version"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:130
+msgid "On"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:134
+msgid "Log location"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:135
+msgid "WooCommerce logs"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:139
+msgid "Errors in the last 24 hours"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:143
+msgid "Latest warning or error"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:144
+msgid "None"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Kernel/Privacy.php:47
+#, php-format
+msgid "The plugin keeps a technical log of errors and warnings so the store staff can fix problems. The log holds order and payment IDs, statuses and error codes. It does not hold names, email addresses, phone numbers, postal addresses, card numbers or API keys. Log entries are deleted after %d day."
+msgid_plural "The plugin keeps a technical log of errors and warnings so the store staff can fix problems. The log holds order and payment IDs, statuses and error codes. It does not hold names, email addresses, phone numbers, postal addresses, card numbers or API keys. Log entries are deleted after %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: list of user roles.
+#: src/Kernel/Privacy.php:62
+#, php-format
+msgid "Only users with these roles can read the logs: %s."
+msgstr ""
+
+#: src/Requirements.php:78
+msgid "Plugin cannot be activated"
+msgstr ""
+
+#. translators: 1: plugin name, 2: comma separated list of requirements
+#: src/Requirements.php:104
+#, php-format
+msgid "%1$s is not running. It needs %2$s."
+msgstr ""

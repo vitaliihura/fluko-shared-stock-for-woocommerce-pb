@@ -1,0 +1,2614 @@
+// fluko-admin-ui 1.12.0
+//
+// Shared components of Fluko admin screens: fonts, layout, fields, checkboxes,
+// buttons, tabs, cards, statuses, messages and tables. Copied into every plugin
+// as assets/src/styles/_admin-ui.scss and built into fluko-admin-ui.css, which
+// all Fluko plugins register under one handle. The newest copy wins, so bump
+// the version on the first line with every change. See docs/fluko/10-design.md 2.
+//
+// Every rule starts with .fluko-admin: nothing leaks into the rest of the
+// admin, and the specificity stays above core form styles like
+// input[type="text"]:focus.
+
+@use "tokens";
+
+$inter: "~@fontsource-variable/inter/files/inter";
+$unbounded: "~@fontsource-variable/unbounded/files/unbounded";
+$latin:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+$cyrillic: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+
+@font-face {
+    font-family: "Fluko Inter";
+    src: url("#{$inter}-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: $latin;
+}
+
+@font-face {
+    font-family: "Fluko Inter";
+    src: url("#{$inter}-cyrillic-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: $cyrillic;
+}
+
+@font-face {
+    font-family: "Fluko Unbounded";
+    src: url("#{$unbounded}-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: $latin;
+}
+
+@font-face {
+    font-family: "Fluko Unbounded";
+    src: url("#{$unbounded}-cyrillic-wght-normal.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: $cyrillic;
+}
+
+// Screen root: a white sheet inside the grey admin background.
+
+.fluko-admin {
+    box-sizing: border-box;
+    padding: var(--fluko-admin-space-5);
+    border-radius: var(--fluko-admin-radius);
+    background: var(--fluko-admin-bg);
+    color: var(--fluko-admin-text);
+    font-family: var(--fluko-brand-font-text);
+    font-size: var(--fluko-admin-font-size-base);
+    font-variant-numeric: lining-nums;
+    line-height: 1.55;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: inherit;
+    }
+
+    p,
+    li,
+    td,
+    th,
+    label {
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    a {
+        color: var(--fluko-admin-link);
+        text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+        color: var(--fluko-admin-text);
+    }
+
+    code {
+        padding: 1px 6px;
+        border-radius: var(--fluko-brand-radius-small);
+        background: var(--fluko-admin-surface-soft);
+        font-family: var(--fluko-admin-font-mono);
+        font-size: var(--fluko-admin-font-size-sm);
+    }
+
+    // Core paints its own blue ring on :focus; the site style uses one orange
+    // outline on :focus-visible instead.
+    a:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+        box-shadow: none;
+    }
+
+    :focus-visible {
+        outline: var(--fluko-admin-focus-width) solid var(--fluko-admin-focus);
+        outline-offset: var(--fluko-admin-focus-offset);
+    }
+
+    .wp-header-end {
+        margin: 0;
+    }
+}
+
+// Dark hero card with the Fluko wordmark, the title and the plugin status.
+
+.fluko-admin .fluko-admin__hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-4) var(--fluko-admin-space-6);
+    padding: var(--fluko-admin-space-6);
+    border-radius: var(--fluko-admin-hero-radius);
+    background: var(--fluko-admin-hero-bg);
+    color: var(--fluko-admin-hero-text);
+}
+
+.fluko-admin .fluko-admin__hero-text {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.fluko-admin .fluko-admin__brand {
+    display: inline-block;
+    margin-block-end: var(--fluko-admin-space-3);
+    color: var(--fluko-brand-orange);
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.fluko-admin .fluko-admin__version {
+    margin-inline-start: var(--fluko-admin-space-2);
+    color: var(--fluko-admin-hero-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+.fluko-admin .fluko-admin__title {
+    margin: 0;
+    padding: 0;
+    color: var(--fluko-admin-hero-text);
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-hero-title-size);
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.fluko-admin .fluko-admin__lead {
+    max-width: 60ch;
+    margin: var(--fluko-admin-space-2) 0 0;
+    color: var(--fluko-admin-hero-text-muted);
+}
+
+.fluko-admin .fluko-admin__hero-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fluko-admin-space-3);
+}
+
+// Tabs: a pill track, the active tab is ink with white text.
+
+.fluko-admin .fluko-admin__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fluko-admin-space-1);
+    width: fit-content;
+    max-width: 100%;
+    margin-block: var(--fluko-admin-space-5);
+    padding: 5px;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-surface-soft);
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--fluko-admin-field-height);
+        padding-inline: var(--fluko-admin-space-4);
+        border-radius: var(--fluko-brand-radius-pill);
+        color: var(--fluko-admin-text);
+        font-family: var(--fluko-brand-font-display);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color var(--fluko-admin-duration)
+            var(--fluko-admin-ease);
+    }
+
+    a:hover {
+        background: var(--fluko-admin-surface);
+    }
+
+    a[aria-current="page"] {
+        background: var(--fluko-admin-text);
+        color: #fff;
+    }
+}
+
+// Cards.
+
+.fluko-admin .fluko-admin__stack {
+    display: grid;
+    gap: var(--fluko-admin-gap);
+}
+
+.fluko-admin .fluko-admin__card {
+    padding: var(--fluko-admin-space-5);
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius);
+    background: var(--fluko-admin-surface);
+}
+
+.fluko-admin .fluko-admin__card--soft {
+    border-color: transparent;
+    background: var(--fluko-admin-surface-soft);
+}
+
+// Clickable card: permanent layer, lift on hover, only colours change inside.
+.fluko-admin .fluko-admin__card--link {
+    transition:
+        transform var(--fluko-admin-duration) var(--fluko-admin-ease),
+        box-shadow var(--fluko-admin-duration) var(--fluko-admin-ease);
+    will-change: transform;
+}
+
+.fluko-admin .fluko-admin__card--link:hover {
+    box-shadow: var(--fluko-admin-shadow-hover);
+    transform: translateY(var(--fluko-admin-lift));
+}
+
+.fluko-admin .fluko-admin__card-title {
+    margin: 0 0 var(--fluko-admin-space-2);
+    padding: 0;
+    color: var(--fluko-admin-text);
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-font-size-lg);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.fluko-admin .fluko-admin__hint {
+    margin: 0 0 var(--fluko-admin-space-4);
+    color: var(--fluko-admin-text-muted);
+}
+
+.fluko-admin .fluko-admin__hint:last-child {
+    margin-block-end: 0;
+}
+
+// Form rows: label above the control, hint below.
+
+.fluko-admin .fluko-admin__fields {
+    display: grid;
+    gap: var(--fluko-admin-space-4);
+    margin-block-end: var(--fluko-admin-space-5);
+}
+
+.fluko-admin .fluko-admin__field {
+    display: grid;
+    gap: 6px;
+    max-width: 520px;
+}
+
+.fluko-admin .fluko-label {
+    color: var(--fluko-admin-text);
+    font-size: var(--fluko-admin-font-size-sm);
+    font-weight: 600;
+}
+
+.fluko-admin .fluko-admin__field-hint {
+    margin: 0;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+.fluko-admin .fluko-admin__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fluko-admin-space-3);
+}
+
+// Fields: input, select and textarea share one look.
+
+.fluko-admin .fluko-field {
+    width: 100%;
+    max-width: 520px;
+    min-height: var(--fluko-admin-field-height);
+    margin: 0;
+    padding: var(--fluko-admin-field-padding);
+    border: 1.5px solid var(--fluko-admin-field-border);
+    border-radius: var(--fluko-admin-field-radius);
+    background-color: var(--fluko-admin-surface);
+    color: var(--fluko-admin-text);
+    font-family: var(--fluko-brand-font-text);
+    font-size: var(--fluko-admin-font-size-base);
+    line-height: 1.4;
+    transition:
+        border-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        box-shadow var(--fluko-admin-duration) var(--fluko-admin-ease);
+}
+
+.fluko-admin .fluko-field::placeholder {
+    color: var(--fluko-admin-field-placeholder);
+    opacity: 1;
+}
+
+.fluko-admin .fluko-field:hover {
+    border-color: var(--fluko-admin-field-border-hover);
+    color: var(--fluko-admin-text);
+}
+
+.fluko-admin .fluko-field:focus {
+    border-color: var(--fluko-admin-focus);
+    box-shadow: var(--fluko-admin-focus-ring);
+    outline: none;
+}
+
+.fluko-admin .fluko-field:disabled,
+.fluko-admin .fluko-select__button[aria-disabled="true"] {
+    border-color: var(--fluko-admin-line);
+    background-color: var(--fluko-admin-surface-soft);
+    color: var(--fluko-admin-text-muted);
+    cursor: not-allowed;
+}
+
+.fluko-admin .fluko-field[aria-invalid="true"] {
+    border-color: var(--fluko-admin-danger);
+}
+
+.fluko-admin .fluko-field--sm {
+    min-height: var(--fluko-admin-field-height-sm);
+    padding-block: 5px;
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+// File field: the native picker, its button drawn as a small line button.
+
+// Two classes: core .wp-admin input[type="file"] sets its own padding and
+// would otherwise press the button against the field border.
+.fluko-admin .fluko-field.fluko-field--file {
+    display: flex;
+    align-items: center;
+    padding: 5px var(--fluko-admin-space-3) 5px 5px;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+    cursor: pointer;
+}
+
+.fluko-admin .fluko-field--file::file-selector-button {
+    height: 30px;
+    margin-inline-end: var(--fluko-admin-space-3);
+    padding: 0 var(--fluko-admin-space-4);
+    border: 1.6px solid var(--fluko-admin-text);
+    border-radius: var(--fluko-brand-radius-pill);
+    background: transparent;
+    color: var(--fluko-admin-text);
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-font-size-sm);
+    font-weight: var(--fluko-admin-button-weight);
+    cursor: pointer;
+    transition:
+        background-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        color var(--fluko-admin-duration) var(--fluko-admin-ease);
+}
+
+.fluko-admin .fluko-field--file:hover::file-selector-button {
+    background: var(--fluko-admin-text);
+    color: #fff;
+}
+
+.fluko-admin select.fluko-field,
+.fluko-admin .fluko-select__button {
+    padding-inline-end: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 18px;
+    cursor: pointer;
+    appearance: none;
+}
+
+.rtl .fluko-admin select.fluko-field,
+.rtl .fluko-admin .fluko-select__button {
+    background-position: left 12px center;
+}
+
+// Custom select, drawn by admin-ui.js over a native select.fluko-field. The
+// native select shares the grid cell with the combobox and stays invisible:
+// it keeps the field width of the longest option and goes on with the form.
+// Without the script none of this markup exists and the native select above
+// is what the user gets.
+
+.fluko-admin .fluko-select {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 520px;
+
+    > .fluko-select__native,
+    > .fluko-select__button {
+        grid-area: 1 / 1;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    > .fluko-select__native {
+        visibility: hidden;
+    }
+}
+
+.fluko-admin .fluko-admin__filters .fluko-select {
+    width: auto;
+}
+
+.fluko-admin .fluko-select__button {
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.fluko-admin .fluko-select.is-open .fluko-select__button {
+    border-color: var(--fluko-admin-focus);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E");
+}
+
+.fluko-admin .fluko-select__value {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// The list opens in the top layer (popover) where the browser has it, so no
+// overflow of a card or a table clips it; the script places it under the
+// field or above it when there is no room below. Without popover it hangs
+// under the field inside the wrapper.
+.fluko-admin .fluko-select__list {
+    position: absolute;
+    inset-block-start: calc(100% + 6px);
+    inset-inline-start: 0;
+    z-index: 100000;
+    display: none;
+    box-sizing: border-box;
+    min-width: 100%;
+    max-height: min(296px, 60vh);
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius-tile);
+    background: var(--fluko-admin-surface);
+    box-shadow: 0 14px 34px rgb(18 18 18 / 0.14);
+    color: var(--fluko-admin-text);
+    font-family: var(--fluko-brand-font-text);
+    font-size: var(--fluko-admin-font-size-base);
+    line-height: 1.35;
+}
+
+.fluko-admin .fluko-select__list[popover] {
+    position: fixed;
+    inset: auto;
+    width: max-content;
+}
+
+.fluko-admin .fluko-select.is-open .fluko-select__list {
+    display: block;
+    animation: fluko-select-in 0.12s var(--fluko-admin-ease);
+}
+
+.fluko-admin .fluko-select--sm .fluko-select__list {
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+@keyframes fluko-select-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+.fluko-admin .fluko-select.is-up .fluko-select__list {
+    animation-name: fluko-select-in-up;
+}
+
+@keyframes fluko-select-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.fluko-admin .fluko-select__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding-block: 8px;
+    padding-inline: 12px 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.fluko-admin .fluko-select__option.is-active {
+    background: var(--fluko-admin-surface-soft);
+    // Focus stays on the combobox, so this outline is the only visible sign
+    // of the option the arrow keys are on.
+    outline: var(--fluko-admin-focus-width) solid var(--fluko-admin-focus);
+    outline-offset: -2px;
+}
+
+.fluko-admin .fluko-select__option[aria-selected="true"] {
+    font-weight: 600;
+}
+
+.fluko-admin .fluko-select__option[aria-selected="true"]::after {
+    position: absolute;
+    inset-inline-end: 12px;
+    width: 16px;
+    height: 16px;
+    background: currentcolor;
+    content: "";
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+.fluko-admin .fluko-select__option[aria-disabled="true"] {
+    color: var(--fluko-admin-text-muted);
+    cursor: not-allowed;
+}
+
+.fluko-admin .fluko-select__group {
+    padding: 10px 12px 4px;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-xxs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+@media (pointer: coarse) {
+    .fluko-admin .fluko-select__option {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fluko-admin .fluko-select.is-open .fluko-select__list {
+        animation: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .fluko-admin .fluko-select__option.is-active {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+
+    .fluko-admin .fluko-select__option[aria-selected="true"]::after {
+        background: CanvasText;
+        forced-color-adjust: none;
+    }
+}
+
+.fluko-admin textarea.fluko-field {
+    min-height: 120px;
+    resize: vertical;
+}
+
+// Checkbox: always inside a label, the whole row is the click target.
+
+.fluko-admin .fluko-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.fluko-admin .fluko-check__input {
+    flex: none;
+    width: var(--fluko-admin-check-size);
+    height: var(--fluko-admin-check-size);
+    min-width: 0;
+    margin: 3px 0 0;
+    padding: 0;
+    border: 1.5px solid var(--fluko-admin-field-border);
+    border-radius: var(--fluko-admin-check-radius);
+    background: var(--fluko-admin-surface) center / 12px no-repeat;
+    box-shadow: none;
+    cursor: pointer;
+    appearance: none;
+    transition:
+        background-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        border-color var(--fluko-admin-duration) var(--fluko-admin-ease);
+}
+
+.fluko-admin .fluko-check__input:hover {
+    border-color: var(--fluko-admin-field-border-hover);
+}
+
+.fluko-admin .fluko-check__input:checked {
+    border-color: var(--fluko-brand-orange);
+    background-color: var(--fluko-brand-orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5 5L20 6.5'/%3E%3C/svg%3E");
+}
+
+// Core sets a transparent outline on input[type="checkbox"]:focus.
+.fluko-admin .fluko-check__input:focus-visible {
+    outline: var(--fluko-admin-focus-width) solid var(--fluko-admin-focus);
+    outline-offset: 2px;
+}
+
+// Core draws its blue tick in ::before.
+.fluko-admin .fluko-check__input:checked::before {
+    content: none;
+}
+
+.fluko-admin .fluko-check__input:disabled {
+    border-color: var(--fluko-admin-line);
+    background-color: var(--fluko-admin-surface-soft);
+    cursor: not-allowed;
+}
+
+// Buttons: Unbounded pills, one orange button per block.
+
+.fluko-admin .fluko-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fluko-admin-space-2);
+    min-height: var(--fluko-admin-button-height);
+    margin: 0;
+    padding: 0 var(--fluko-admin-space-5);
+    border: 1.6px solid transparent;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-text);
+    color: #fff;
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-button-size);
+    font-weight: var(--fluko-admin-button-weight);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        border-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        color var(--fluko-admin-duration) var(--fluko-admin-ease);
+}
+
+.fluko-admin .fluko-btn:hover {
+    color: #fff;
+}
+
+.fluko-admin .fluko-btn--accent {
+    background: var(--fluko-admin-button-bg);
+    box-shadow: var(--fluko-admin-button-shadow);
+    color: var(--fluko-admin-button-text);
+}
+
+.fluko-admin .fluko-btn--accent:hover {
+    background: var(--fluko-admin-button-bg-hover);
+}
+
+.fluko-admin .fluko-btn--ink:hover {
+    background: var(--fluko-brand-orange);
+}
+
+.fluko-admin .fluko-btn--line {
+    border-color: var(--fluko-admin-text);
+    background: transparent;
+    color: var(--fluko-admin-text);
+}
+
+.fluko-admin .fluko-btn--line:hover {
+    background: var(--fluko-admin-text);
+    color: #fff;
+}
+
+// On the dark hero and save bar the line button turns white.
+.fluko-admin .fluko-admin__hero .fluko-btn--line,
+.fluko-admin .fluko-admin__savebar .fluko-btn--line {
+    border-color: var(--fluko-admin-hero-text);
+    color: var(--fluko-admin-hero-text);
+}
+
+.fluko-admin .fluko-admin__hero .fluko-btn--line:hover,
+.fluko-admin .fluko-admin__savebar .fluko-btn--line:hover {
+    background: var(--fluko-admin-hero-text);
+    color: var(--fluko-admin-text);
+}
+
+.fluko-admin .fluko-btn:disabled,
+.fluko-admin .fluko-btn[aria-disabled="true"] {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+// Status: text plus a dot, the colour only supports the words.
+
+.fluko-admin .fluko-status {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fluko-admin-space-2);
+    font-weight: 600;
+}
+
+.fluko-admin .fluko-status::before {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--fluko-admin-text-muted);
+    content: "";
+}
+
+.fluko-admin .fluko-status--ok::before {
+    background: var(--fluko-admin-success);
+}
+
+.fluko-admin .fluko-status--warning::before {
+    background: var(--fluko-admin-warning);
+}
+
+.fluko-admin .fluko-status--error::before {
+    background: var(--fluko-admin-danger);
+}
+
+// The status pill on the dark hero.
+.fluko-admin .fluko-admin__hero .fluko-status {
+    padding: 8px 14px;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-hero-surface);
+    color: var(--fluko-admin-hero-text);
+}
+
+.fluko-admin .fluko-admin__hero .fluko-status--error::before {
+    background: var(--fluko-admin-hero-error);
+}
+
+// Messages inside cards. Core notices keep their own look.
+
+.fluko-admin .fluko-admin__message {
+    margin: 0 0 var(--fluko-admin-space-4);
+    padding: var(--fluko-admin-space-3) var(--fluko-admin-space-4);
+    border: 1px solid var(--fluko-admin-line);
+    border-inline-start: 4px solid var(--fluko-admin-text-muted);
+    border-radius: var(--fluko-admin-field-radius);
+    background: var(--fluko-admin-surface);
+}
+
+.fluko-admin .fluko-admin__message--success {
+    border-inline-start-color: var(--fluko-admin-success);
+    background: var(--fluko-admin-success-surface);
+}
+
+.fluko-admin .fluko-admin__message--warning {
+    border-inline-start-color: var(--fluko-admin-warning);
+    background: var(--fluko-admin-warning-surface);
+}
+
+.fluko-admin .fluko-admin__message--error {
+    border-inline-start-color: var(--fluko-admin-danger);
+    background: var(--fluko-admin-danger-surface);
+}
+
+// Empty state: a screen with nothing on it still says what to do next.
+
+.fluko-admin .fluko-admin__empty {
+    margin: 0;
+    padding: var(--fluko-admin-space-6) var(--fluko-admin-space-5);
+    border-radius: var(--fluko-admin-radius);
+    background: var(--fluko-admin-surface-soft);
+    color: var(--fluko-admin-text-2);
+    text-align: center;
+}
+
+// Loading skeleton, shown instead of a spinner in an otherwise blank area.
+
+.fluko-admin .fluko-admin__skeleton {
+    height: 12px;
+    margin-block-end: var(--fluko-admin-space-2);
+    border-radius: var(--fluko-brand-radius-small);
+    background: linear-gradient(
+        90deg,
+        var(--fluko-admin-skeleton-base) 25%,
+        var(--fluko-admin-skeleton-shine) 37%,
+        var(--fluko-admin-skeleton-base) 63%
+    );
+    background-size: 400% 100%;
+    animation: fluko-admin-shimmer 1.4s ease infinite;
+}
+
+@keyframes fluko-admin-shimmer {
+    from {
+        background-position: 100% 50%;
+    }
+
+    to {
+        background-position: 0 50%;
+    }
+}
+
+// Tables: core markup with site lines and type.
+
+.fluko-admin .fluko-table {
+    width: 100%;
+    margin-block-end: var(--fluko-admin-space-4);
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-field-radius);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    box-shadow: none;
+
+    th,
+    td {
+        padding: 10px var(--fluko-admin-space-3);
+        border-block-end: 1px solid var(--fluko-admin-line);
+        color: var(--fluko-admin-text);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    th {
+        background: var(--fluko-admin-surface-soft);
+        font-size: var(--fluko-admin-font-size-sm);
+        font-weight: 600;
+    }
+
+    tbody tr:last-child td {
+        border-block-end: 0;
+    }
+
+    tbody tr:nth-child(odd) {
+        background: var(--fluko-admin-surface);
+    }
+}
+
+// Log viewer.
+
+.fluko-admin .fluko-admin__log {
+    max-height: 480px;
+    margin: var(--fluko-admin-space-4) 0 0;
+    padding: var(--fluko-admin-space-4);
+    border-radius: var(--fluko-admin-field-radius);
+    background: var(--fluko-admin-surface-soft);
+    font-family: var(--fluko-admin-font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+// Scroll box: a long list keeps its card short. It takes focus so the
+// keyboard can scroll it; a table inside keeps its head in view. The script
+// fits a box marked data-fluko-fit to the height of the main column.
+
+.fluko-admin .fluko-scroll {
+    max-height: 28rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--fluko-admin-field-radius);
+
+    > .fluko-table {
+        margin-block-end: 0;
+        overflow: visible;
+    }
+
+    > .fluko-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+}
+
+.fluko-admin .fluko-scroll--framed {
+    border: 1px solid var(--fluko-admin-line);
+
+    > .fluko-table {
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+.fluko-admin .fluko-admin__card-title .fluko-badge {
+    margin-inline-start: var(--fluko-admin-space-2);
+    vertical-align: 0.2em;
+}
+
+.fluko-admin .fluko-checks .fluko-copy {
+    margin-block-start: var(--fluko-admin-space-2);
+    background: var(--fluko-admin-surface-soft);
+
+    code {
+        flex-basis: 16rem;
+    }
+}
+
+.fluko-admin .fluko-scroll + .fluko-admin__actions,
+.fluko-admin .fluko-facts + .fluko-admin__actions {
+    margin-block-start: var(--fluko-admin-space-4);
+}
+
+.fluko-admin .fluko-admin__more {
+    margin: var(--fluko-admin-space-3) 0 0;
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+// Pager: previous, page of pages, next.
+
+.fluko-admin .fluko-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-3);
+    margin-block-start: var(--fluko-admin-space-4);
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+.fluko-admin .fluko-pager__links {
+    display: flex;
+    gap: var(--fluko-admin-space-2);
+}
+
+// Hero extras: a row of state pills under the lead.
+
+.fluko-admin .fluko-admin__hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fluko-admin-space-2);
+    margin-block-start: var(--fluko-admin-space-4);
+}
+
+.fluko-admin .fluko-admin__hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fluko-admin-space-2);
+    min-height: var(--fluko-admin-control-height-xs);
+    padding-inline: 14px;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-hero-surface);
+    color: var(--fluko-admin-hero-text);
+    font-size: var(--fluko-admin-font-size-sm);
+    font-weight: 600;
+}
+
+.fluko-admin .fluko-admin__hero-pill::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fluko-admin-success);
+    content: "";
+}
+
+.fluko-admin .fluko-admin__hero-pill--warning::before {
+    background: var(--fluko-admin-warning);
+}
+
+.fluko-admin .fluko-admin__hero-pill--error::before {
+    background: var(--fluko-admin-hero-error);
+}
+
+.fluko-admin .fluko-admin__hero-pill--plain::before {
+    display: none;
+}
+
+// Bar under the hero with the tabs.
+
+.fluko-admin .fluko-admin__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-3);
+    margin-block: var(--fluko-admin-space-5);
+
+    .fluko-admin__tabs {
+        margin: 0;
+    }
+}
+
+// Core moves the notices of WordPress and other plugins right after the hero
+// (.wp-header-end). They keep their own look and only get the spacing of the
+// page: the hero gap above, a small gap between two notices. The plugin never
+// moves, hides or groups notices it does not own (catalogue guideline 11).
+
+.fluko-admin .wp-header-end ~ :is(.notice, .updated, .error) {
+    margin: var(--fluko-admin-space-2) 0 0;
+}
+
+.fluko-admin .wp-header-end + :is(.notice, .updated, .error) {
+    margin-block-start: var(--fluko-admin-space-5);
+}
+
+// Layout helpers: main and side columns, card head, two fields in a row,
+// a form split with a preview, a sticky section menu and a save bar.
+
+.fluko-admin .fluko-admin__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--fluko-admin-side-width);
+    gap: var(--fluko-admin-gap);
+    align-items: start;
+}
+
+.fluko-admin .fluko-admin__card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-3);
+    margin-block-end: var(--fluko-admin-space-4);
+
+    > div {
+        flex: 1 1 280px;
+        min-width: 0;
+    }
+
+    .fluko-admin__card-title,
+    .fluko-admin__hint {
+        margin-block-end: 0;
+    }
+
+    .fluko-admin__hint {
+        margin-block-start: var(--fluko-admin-space-1);
+    }
+}
+
+.fluko-admin .fluko-admin__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--fluko-admin-space-4);
+    max-width: 720px;
+
+    .fluko-admin__field {
+        max-width: none;
+    }
+}
+
+.fluko-admin .fluko-admin__split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: var(--fluko-admin-space-5);
+    align-items: start;
+}
+
+// Two equal columns, for a preview that needs the width of the real page.
+.fluko-admin .fluko-admin__split--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fluko-admin .fluko-admin__divider {
+    height: 1px;
+    margin: var(--fluko-admin-space-5) 0;
+    border: 0;
+    background: var(--fluko-admin-line);
+}
+
+.fluko-admin .fluko-admin__with-toc {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--fluko-admin-space-6);
+    align-items: start;
+}
+
+.fluko-admin .fluko-admin__toc {
+    position: sticky;
+    top: 56px;
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        margin: 0;
+    }
+
+    a {
+        display: block;
+        padding: 9px 14px;
+        border-radius: var(--fluko-admin-field-radius);
+        color: var(--fluko-admin-text-2);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    a:hover,
+    a[aria-current="true"] {
+        background: var(--fluko-admin-surface-soft);
+        color: var(--fluko-admin-text);
+    }
+
+    a[aria-current="true"] {
+        font-weight: 600;
+    }
+}
+
+.fluko-admin .fluko-admin__section {
+    scroll-margin-top: 56px;
+
+    .fluko-admin__fields {
+        margin-block-end: 0;
+    }
+}
+
+// The sticky save bar must not cover the field that has focus. admin-ui.js
+// keeps the variable at the real height of the bar, which grows to two lines
+// on phones; the fallback covers a page without the script. The page itself
+// scrolls, so the padding goes on the root, only on screens with the bar.
+:root:has(.fluko-admin .fluko-admin__savebar) {
+    scroll-padding-bottom: var(--fluko-savebar-space, 140px);
+}
+
+.fluko-admin .fluko-admin__savebar {
+    position: sticky;
+    bottom: var(--fluko-admin-space-4);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-3);
+    margin-block-start: var(--fluko-admin-gap);
+    padding: var(--fluko-admin-space-3) var(--fluko-admin-space-3)
+        var(--fluko-admin-space-3) var(--fluko-admin-space-5);
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-hero-bg);
+    color: var(--fluko-admin-hero-text);
+    box-shadow: var(--fluko-admin-shadow-float);
+
+    .fluko-status {
+        color: var(--fluko-admin-hero-text);
+    }
+}
+
+// A save bar that tracks changes marks itself data-fluko-state="clean" or
+// "dirty". With nothing to save the orange button steps back to the light
+// outline of the dark bar and stays clickable; a bar without the attribute
+// keeps the orange button.
+.fluko-admin
+    .fluko-admin__savebar[data-fluko-state="clean"]
+    .fluko-btn--accent {
+    border: 1.6px solid var(--fluko-admin-hero-text);
+    background: transparent;
+    box-shadow: none;
+    color: var(--fluko-admin-hero-text);
+}
+
+.fluko-admin
+    .fluko-admin__savebar[data-fluko-state="clean"]
+    .fluko-btn--accent:hover {
+    background: var(--fluko-admin-hero-text);
+    color: var(--fluko-admin-text);
+}
+
+.fluko-admin .fluko-admin__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--fluko-admin-space-2);
+    margin-block-end: var(--fluko-admin-space-4);
+
+    // A field never grows past the card, down to a 320 px screen.
+    .fluko-field {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    // A filter with its visible label above the control. On a phone each
+    // filter takes the whole width of the card.
+    .fluko-admin__field {
+        flex: 0 1 14rem;
+        min-width: 0;
+        gap: 4px;
+
+        @media (max-width: 782px) {
+            flex-basis: 100%;
+        }
+    }
+
+    .fluko-admin__field .fluko-field,
+    .fluko-admin__field .fluko-select {
+        width: 100%;
+    }
+}
+
+// Small button for card heads and rows.
+
+.fluko-admin .fluko-btn--sm {
+    min-height: var(--fluko-admin-control-height-xs);
+    padding-inline: var(--fluko-admin-space-4);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+// Check list: a dot, a title, details and an optional action.
+
+.fluko-admin .fluko-checks {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        display: grid;
+        grid-template-columns: 12px minmax(0, 1fr) auto;
+        gap: var(--fluko-admin-space-1) var(--fluko-admin-space-3);
+        align-items: baseline;
+        margin: 0;
+        padding-block: 14px;
+        border-block-start: 1px solid var(--fluko-admin-line);
+    }
+
+    > li:first-child {
+        padding-block-start: 0;
+        border: 0;
+    }
+
+    > li:last-child {
+        padding-block-end: 0;
+    }
+
+    > li::before {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--fluko-admin-success);
+        content: "";
+        transform: translateY(1px);
+    }
+
+    > li[data-state="warning"]::before {
+        background: var(--fluko-admin-warning);
+    }
+
+    > li[data-state="error"]::before {
+        background: var(--fluko-admin-danger);
+    }
+
+    > li[data-state="off"]::before {
+        background: var(--fluko-admin-field-border);
+    }
+
+    strong {
+        font-weight: 600;
+    }
+}
+
+.fluko-admin .fluko-checks__detail {
+    grid-column: 2;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+.fluko-admin .fluko-checks__action {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+}
+
+// Tiles: a grid of checkboxes with a picture, for choices people
+// recognise by sight, such as hazard pictograms. The checkbox stays in the
+// top corner; a ticked tile turns orange. A tile marked --inherited shows
+// a value that applies while nothing is ticked, and loses that look as
+// soon as anything in the group is ticked.
+
+.fluko-admin .fluko-tiles {
+    display: grid;
+    // No max-width: with one the grid would count its columns from it and
+    // refuse to shrink inside a flex or grid parent. Spare columns stay empty.
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 10px;
+}
+
+.fluko-admin .fluko-tiles .fluko-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 16px 10px 12px;
+    border: 1.5px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius-tile);
+    background: var(--fluko-admin-surface);
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        border-color var(--fluko-admin-duration) var(--fluko-admin-ease);
+}
+
+.fluko-admin .fluko-tile:hover {
+    border-color: var(--fluko-admin-field-border-hover);
+}
+
+.fluko-admin .fluko-tile:has(:checked) {
+    border-color: var(--fluko-brand-orange);
+    background: var(--fluko-brand-orange-soft);
+}
+
+.fluko-admin .fluko-tile:has(:focus-visible) {
+    outline: var(--fluko-admin-focus-width) solid var(--fluko-admin-focus);
+    outline-offset: 2px;
+}
+
+.fluko-admin .fluko-tile .fluko-tile__input {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    margin: 0;
+}
+
+// The tile shows the focus ring, the box inside does not need one.
+.fluko-admin .fluko-tile .fluko-tile__input:focus-visible {
+    outline: none;
+}
+
+.fluko-admin .fluko-tile__media {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin-block-end: 4px;
+}
+
+.fluko-admin .fluko-tile__title {
+    font-size: var(--fluko-admin-font-size-sm);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.fluko-admin .fluko-tile__text {
+    color: var(--fluko-admin-text-2);
+    font-size: var(--fluko-admin-font-size-xs);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.fluko-admin .fluko-tile__note {
+    display: none;
+}
+
+.fluko-admin .fluko-tiles:not(:has(:checked)) .fluko-tile--inherited {
+    border-style: dashed;
+    border-color: var(--fluko-brand-line-strong);
+    background: var(--fluko-admin-surface-soft);
+
+    .fluko-tile__note {
+        display: block;
+        color: var(--fluko-admin-text-muted);
+        font-size: var(--fluko-admin-font-size-xs);
+    }
+}
+
+[dir="rtl"] .fluko-admin .fluko-tile .fluko-tile__input,
+.rtl .fluko-admin .fluko-tile .fluko-tile__input {
+    right: 8px;
+    left: auto;
+}
+
+// Facts: label and value pairs. A long label wraps at 45% of the width
+// instead of squeezing the value, which matters for German in narrow cards.
+
+.fluko-admin .fluko-facts {
+    display: grid;
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
+    gap: 10px var(--fluko-admin-space-4);
+    margin: 0;
+
+    dt {
+        color: var(--fluko-admin-text-muted);
+        font-size: var(--fluko-admin-font-size-sm);
+        line-height: 1.7;
+    }
+
+    dd {
+        min-width: 0;
+        margin: 0;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+}
+
+.fluko-admin .fluko-mono {
+    font-family: var(--fluko-admin-font-mono);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+}
+
+// Meter: a share of a whole, for example complete products of the catalogue.
+// The value goes into --fluko-meter-value as a percentage; data-state picks
+// the tone: no attribute green, warning, error.
+
+.fluko-admin .fluko-meter {
+    display: grid;
+    gap: var(--fluko-admin-space-2);
+}
+
+.fluko-admin .fluko-meter__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fluko-admin-space-1) var(--fluko-admin-space-3);
+    align-items: baseline;
+}
+
+.fluko-admin .fluko-meter__value {
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-font-size-xl);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.fluko-admin .fluko-meter__label {
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+.fluko-admin .fluko-meter__track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-surface-soft);
+    box-shadow: inset 0 0 0 1px var(--fluko-admin-line);
+}
+
+.fluko-admin .fluko-meter__bar {
+    display: block;
+    width: var(--fluko-meter-value, 0%);
+    max-width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--fluko-admin-success);
+}
+
+.fluko-admin .fluko-meter[data-state="warning"] .fluko-meter__bar {
+    background: var(--fluko-admin-warning);
+}
+
+.fluko-admin .fluko-meter[data-state="error"] .fluko-meter__bar {
+    background: var(--fluko-admin-danger);
+}
+
+// Badge: a short state word, the text carries the meaning.
+
+.fluko-admin .fluko-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding-inline: 10px;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-surface-soft);
+    color: var(--fluko-admin-text);
+    font-size: var(--fluko-admin-font-size-xs);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+
+    &::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--fluko-admin-field-border);
+        content: "";
+    }
+}
+
+.fluko-admin .fluko-badge--ok {
+    background: var(--fluko-admin-success-surface);
+
+    &::before {
+        background: var(--fluko-admin-success);
+    }
+}
+
+.fluko-admin .fluko-badge--warning {
+    background: var(--fluko-admin-warning-surface);
+
+    &::before {
+        background: var(--fluko-admin-warning);
+    }
+}
+
+.fluko-admin .fluko-badge--error {
+    background: var(--fluko-admin-danger-surface);
+    color: var(--fluko-admin-danger);
+
+    &::before {
+        background: var(--fluko-admin-danger);
+    }
+}
+
+// Copy line: a read only value with a copy button.
+
+.fluko-admin .fluko-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fluko-admin-space-2);
+    padding: var(--fluko-admin-space-2) var(--fluko-admin-space-2)
+        var(--fluko-admin-space-2) 14px;
+    border-radius: var(--fluko-admin-field-radius);
+    background: var(--fluko-admin-surface);
+
+    code {
+        flex: 1 1 100%;
+        min-width: 0;
+        padding: 6px 0 0;
+        background: none;
+        overflow-wrap: anywhere;
+    }
+}
+
+// Switch: a checkbox drawn as a toggle, always inside a label.
+
+.fluko-admin .fluko-switch {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fluko-admin-space-3);
+    cursor: pointer;
+
+    input {
+        position: relative;
+        flex: none;
+        width: 44px;
+        height: 26px;
+        margin: 0;
+        border: 0;
+        border-radius: var(--fluko-brand-radius-pill);
+        background: var(--fluko-admin-field-border);
+        box-shadow: none;
+        cursor: pointer;
+        appearance: none;
+        transition: background-color var(--fluko-admin-duration)
+            var(--fluko-admin-ease);
+    }
+
+    input::before {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+        content: "";
+        transition: transform var(--fluko-admin-duration)
+            var(--fluko-admin-ease);
+    }
+
+    input:checked {
+        background: var(--fluko-admin-success);
+    }
+
+    input:checked::before {
+        transform: translateX(18px);
+    }
+
+    input:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+.rtl .fluko-admin .fluko-switch input:checked::before {
+    transform: translateX(-18px);
+}
+
+.rtl .fluko-admin .fluko-switch input::before {
+    right: 3px;
+    left: auto;
+}
+
+.fluko-admin .fluko-switch__text {
+    display: grid;
+    gap: 2px;
+
+    strong {
+        font-weight: 600;
+    }
+
+    small {
+        color: var(--fluko-admin-text-muted);
+        font-size: var(--fluko-admin-font-size-sm);
+    }
+}
+
+// Segmented choice: radios in a pill track.
+
+.fluko-admin .fluko-segment {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-self: start;
+    gap: var(--fluko-admin-space-1);
+    width: fit-content;
+    margin: 0;
+    padding: var(--fluko-admin-space-1);
+    border: 0;
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-surface-soft);
+
+    label {
+        position: relative;
+    }
+
+    input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--fluko-admin-field-height-sm);
+        padding-inline: 18px;
+        border-radius: var(--fluko-brand-radius-pill);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    input:checked + span {
+        background: var(--fluko-admin-text);
+        color: #fff;
+    }
+
+    input:focus-visible + span {
+        outline: var(--fluko-admin-focus-width) solid var(--fluko-admin-focus);
+        outline-offset: 2px;
+    }
+}
+
+// Full-width segment with equal cells. When the options do not fit in one
+// row it turns into a grid of equal cells instead of a broken pill.
+.fluko-admin .fluko-segment--fill {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    justify-self: stretch;
+    width: 100%;
+    border-radius: var(--fluko-admin-radius-tile);
+
+    label {
+        display: flex;
+    }
+
+    span {
+        justify-content: center;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+// Compact segment for a panel head.
+.fluko-admin .fluko-segment--sm span {
+    min-height: 30px;
+    padding-inline: var(--fluko-admin-space-3);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+// Key block: one pair of API keys with its state.
+
+.fluko-admin .fluko-keys {
+    display: grid;
+    gap: var(--fluko-admin-space-4);
+    padding: var(--fluko-admin-space-4);
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius-inner);
+}
+
+.fluko-admin .fluko-keys--active {
+    border-color: var(--fluko-admin-text);
+    box-shadow: inset 0 0 0 1px var(--fluko-admin-text);
+}
+
+// Parts of a form that belong to one mode. With scripts on only the parts of
+// the chosen mode are shown, so the keys pair needs no frame of its own.
+// Without scripts everything stays and the chosen pair is framed.
+.js .fluko-admin [data-fluko-mode]:not([data-fluko-current]) {
+    display: none;
+}
+
+.js .fluko-admin .fluko-keys[data-fluko-mode] {
+    border-color: var(--fluko-admin-line);
+    box-shadow: none;
+}
+
+.fluko-admin .fluko-keys__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-2);
+
+    strong {
+        font-weight: 600;
+    }
+}
+
+// Saved secret: only a hint is shown, with an action to replace it.
+
+.fluko-admin .fluko-secret {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fluko-admin-space-2) var(--fluko-admin-space-3);
+    min-height: var(--fluko-admin-field-height);
+    padding: var(--fluko-admin-space-1) var(--fluko-admin-space-1)
+        var(--fluko-admin-space-1) 14px;
+    border: 1.5px dashed var(--fluko-admin-field-border);
+    border-radius: var(--fluko-admin-field-radius);
+}
+
+.fluko-admin .fluko-secret__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--fluko-admin-text-2);
+    overflow-wrap: anywhere;
+}
+
+.fluko-admin .fluko-secret--locked {
+    border-style: solid;
+    border-color: transparent;
+    background: var(--fluko-admin-surface-soft);
+
+    .fluko-secret__value::before {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-inline-end: var(--fluko-admin-space-2);
+        background: currentcolor;
+        content: "";
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z'/%3E%3C/svg%3E")
+            center / contain no-repeat;
+        vertical-align: -1px;
+    }
+}
+
+// Field with a unit after it.
+
+.fluko-admin .fluko-unit {
+    display: flex;
+    align-items: center;
+    gap: var(--fluko-admin-space-2);
+    max-width: 220px;
+
+    span {
+        color: var(--fluko-admin-text-muted);
+    }
+}
+
+// Ordered list: items the owner arranges with up and down buttons, each
+// item with its own settings under the head. Settings of an unticked item
+// are folded away, the item keeps its place in the order.
+
+.fluko-admin .fluko-order {
+    display: grid;
+    gap: var(--fluko-admin-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fluko-admin .fluko-order__item {
+    margin: 0;
+    padding: var(--fluko-admin-space-3) var(--fluko-admin-space-4);
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius-inner);
+    background: var(--fluko-admin-surface);
+}
+
+.fluko-admin .fluko-order__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-3);
+}
+
+.fluko-admin .fluko-order__moves {
+    display: flex;
+    flex: none;
+    gap: var(--fluko-admin-space-1);
+}
+
+.fluko-admin .fluko-order__move {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--fluko-admin-control-height-xs);
+    block-size: var(--fluko-admin-control-height-xs);
+    padding: 0;
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-surface);
+    color: var(--fluko-admin-text);
+    cursor: pointer;
+    transition:
+        background-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        border-color var(--fluko-admin-duration) var(--fluko-admin-ease),
+        color var(--fluko-admin-duration) var(--fluko-admin-ease);
+
+    svg {
+        inline-size: 16px;
+        block-size: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &:hover:not(:disabled) {
+        border-color: var(--fluko-admin-text);
+        background: var(--fluko-admin-text);
+        color: var(--fluko-admin-surface);
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+}
+
+.fluko-admin .fluko-order__body {
+    margin-block-start: var(--fluko-admin-space-3);
+    padding-block-start: var(--fluko-admin-space-3);
+    border-block-start: 1px solid var(--fluko-admin-line);
+}
+
+.fluko-admin
+    .fluko-order__item:has(
+        > .fluko-order__head .fluko-check__input:not(:checked)
+    )
+    > .fluko-order__body {
+    display: none;
+}
+
+@media (forced-colors: active) {
+    .fluko-admin .fluko-order__move {
+        border-color: ButtonText;
+    }
+}
+
+// Chips: placeholders a click inserts into a field.
+
+.fluko-admin .fluko-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.fluko-admin .fluko-chip {
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-brand-radius-pill);
+    background: var(--fluko-admin-surface);
+    color: var(--fluko-admin-text-2);
+    font-family: var(--fluko-admin-font-mono);
+    font-size: var(--fluko-admin-font-size-xs);
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--fluko-admin-text);
+        color: var(--fluko-admin-text);
+    }
+}
+
+// Preview of how a setting looks to the customer.
+
+.fluko-admin .fluko-preview {
+    padding: var(--fluko-admin-space-4);
+    border-radius: var(--fluko-admin-radius-inner);
+    background: var(--fluko-admin-surface-soft);
+}
+
+// Preview head: the label on the left, its controls on the right. Controls
+// on the soft panel get a white track so they do not melt into it.
+.fluko-admin .fluko-preview__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-2) var(--fluko-admin-space-3);
+    margin-block-end: var(--fluko-admin-space-3);
+
+    .fluko-preview__label {
+        margin: 0;
+    }
+
+    .fluko-segment {
+        background: var(--fluko-admin-surface);
+    }
+}
+
+// A storefront page in a frame: the store theme paints it, the kit only
+// gives it a place. The height comes from the page itself.
+.fluko-admin .fluko-preview__frame {
+    display: block;
+    width: 100%;
+    height: 140px;
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius-tile);
+    background: var(--fluko-admin-surface);
+}
+
+.fluko-admin .fluko-preview .fluko-admin__field-hint {
+    margin-block-start: var(--fluko-admin-space-2);
+}
+
+.fluko-admin .fluko-preview__label,
+.fluko-admin .fluko-admin__box-label {
+    margin: 0 0 var(--fluko-admin-space-3);
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-xxs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.fluko-admin .fluko-preview__method {
+    padding: 14px var(--fluko-admin-space-4);
+    border: 1.5px solid var(--fluko-admin-text);
+    border-radius: var(--fluko-admin-radius-tile);
+    background: var(--fluko-admin-surface);
+
+    strong {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+    }
+
+    strong::before {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        border: 5px solid var(--fluko-admin-text);
+        border-radius: 50%;
+        content: "";
+    }
+
+    p {
+        margin: var(--fluko-admin-space-2) 0 0 26px;
+        color: var(--fluko-admin-text-2);
+        font-size: 14px;
+    }
+}
+
+// Rows: a light list table. With --pairs its cells pair up on phones:
+// the first and third on one line, the second and fourth on the next.
+
+.fluko-admin .fluko-rows {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+        padding: 0 var(--fluko-admin-space-3) 10px 0;
+        color: var(--fluko-admin-text-muted);
+        font-size: var(--fluko-admin-font-size-sm);
+        font-weight: 600;
+        text-align: start;
+    }
+
+    td {
+        padding: var(--fluko-admin-space-3) var(--fluko-admin-space-3)
+            var(--fluko-admin-space-3) 0;
+        border-block-start: 1px solid var(--fluko-admin-line);
+        vertical-align: middle;
+    }
+
+    th:last-child,
+    td:last-child {
+        padding-inline-end: 0;
+        text-align: end;
+    }
+
+    a {
+        font-weight: 600;
+    }
+}
+
+// Dialog: a native dialog opened with showModal(), so the browser keeps the
+// focus inside, Escape closes it and the page behind stays inert. The head
+// holds the title and the close button, the body scrolls, the foot with the
+// actions stays in view. On a phone the dialog is a sheet from the bottom
+// that never runs past the screen.
+//
+// <dialog class="fluko-admin fluko-dialog" aria-labelledby="id">
+//   <div class="fluko-dialog__head"><div><h2 class="fluko-dialog__title" id="id">
+//     <p class="fluko-dialog__lead"></div><button class="fluko-dialog__close" data-fluko-dialog-close>
+//   <div class="fluko-dialog__body">
+//   <div class="fluko-dialog__foot">
+// A form around the head, body and foot is allowed.
+
+html:has(.fluko-dialog[open]) {
+    overflow: hidden;
+}
+
+.fluko-admin.fluko-dialog {
+    width: min(
+        var(--fluko-admin-dialog-width),
+        calc(100vw - 2 * var(--fluko-admin-space-5))
+    );
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--fluko-admin-space-6));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--fluko-admin-radius);
+    background: var(--fluko-admin-bg);
+    box-shadow: var(--fluko-admin-shadow-modal);
+
+    &[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &::backdrop {
+        background: var(--fluko-admin-backdrop);
+    }
+
+    // A form may wrap the parts, they still lay out as children of the dialog.
+    > form {
+        display: contents;
+    }
+}
+
+.fluko-admin .fluko-dialog__head {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--fluko-admin-space-4);
+    padding: var(--fluko-admin-space-5) var(--fluko-admin-space-5)
+        var(--fluko-admin-space-4);
+}
+
+.fluko-admin .fluko-dialog__title {
+    margin: 0;
+    padding: 0;
+    color: var(--fluko-admin-text);
+    font-family: var(--fluko-brand-font-display);
+    font-size: var(--fluko-admin-font-size-lg);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.fluko-admin .fluko-dialog__lead {
+    margin: var(--fluko-admin-space-1) 0 0;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+}
+
+.fluko-admin .fluko-dialog__close {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--fluko-admin-control-height-xs);
+    height: var(--fluko-admin-control-height-xs);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fluko-admin-surface-soft);
+    color: var(--fluko-admin-text);
+    cursor: pointer;
+    transition: background-color var(--fluko-admin-duration)
+        var(--fluko-admin-ease);
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    &:hover {
+        background: var(--fluko-admin-line);
+    }
+
+    &:focus-visible {
+        outline: var(--fluko-admin-focus-width) solid var(--fluko-admin-focus);
+        outline-offset: var(--fluko-admin-focus-offset);
+    }
+}
+
+.fluko-admin .fluko-dialog__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 var(--fluko-admin-space-5) var(--fluko-admin-space-5);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.fluko-admin .fluko-dialog__foot {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fluko-admin-space-3);
+    padding: var(--fluko-admin-space-4) var(--fluko-admin-space-5);
+    border-top: 1px solid var(--fluko-admin-line);
+    background: var(--fluko-admin-bg);
+}
+
+@media (max-width: 600px) {
+    .fluko-admin.fluko-dialog {
+        width: 100vw;
+        max-height: calc(100dvh - var(--fluko-admin-space-5));
+        margin: auto 0 0;
+        border-radius: var(--fluko-admin-radius) var(--fluko-admin-radius) 0 0;
+    }
+
+    .fluko-admin .fluko-dialog__head,
+    .fluko-admin .fluko-dialog__body,
+    .fluko-admin .fluko-dialog__foot {
+        padding-inline: var(--fluko-admin-space-4);
+    }
+}
+
+// Tip: a short hint under a small control, shown at once on hover and on
+// keyboard focus, where the title of the browser shows after a second. It
+// works in core zones too, so the selector does not start from .fluko-admin
+// and the look follows the Tooltip of @wordpress/components. The text sits
+// in data-fluko-tip and repeats the accessible name, so screen readers get
+// it from aria-label, not from the hint.
+//
+// <button class="button fluko-tip" data-fluko-tip="Text" aria-label="Text">
+// data-fluko-tip-align="end" keeps the hint inside a last table column.
+// A line break in the text starts a new line of the hint.
+// The script marks focus given back after a mouse action quiet, see tips().
+.fluko-tip[data-fluko-tip] {
+    position: relative;
+
+    &::after {
+        position: absolute;
+        z-index: 1000;
+        top: calc(100% + 6px);
+        left: 50%;
+        box-sizing: border-box;
+        width: max-content;
+        max-width: 240px;
+        padding: 4px 8px;
+        border-radius: 2px;
+        background: #1e1e1e;
+        color: #fff;
+        font-family:
+            -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans,
+            Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
+        text-align: start;
+        white-space: pre-line;
+        content: attr(data-fluko-tip);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(-50%);
+        transition:
+            opacity 0.1s ease,
+            visibility 0s linear 0.1s;
+    }
+
+    &[data-fluko-tip-align="end"]::after {
+        right: 0;
+        left: auto;
+        transform: none;
+    }
+
+    &:focus-visible:not([data-fluko-tip-quiet])::after {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0.08s;
+    }
+
+    // Touch screens keep :hover after a tap, so only a real pointer shows it.
+    @media (hover: hover) {
+        &:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transition-delay: 0.08s;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::after {
+            transition: none;
+        }
+    }
+}
+
+// Box: Fluko content inside a core meta box. Core draws the frame and the
+// title, the box keeps no white screen and padding of the page root.
+
+.fluko-admin.fluko-admin--box {
+    margin: -6px -12px -12px;
+    padding: var(--fluko-admin-space-3);
+    border-radius: 0;
+    background: transparent;
+    font-size: 14px;
+    line-height: 1.5;
+
+    // Core styles give a paragraph a top margin; the box padding is enough.
+    > :first-child {
+        margin-block-start: 0;
+    }
+
+    .fluko-facts {
+        gap: 6px var(--fluko-admin-space-3);
+        padding: var(--fluko-admin-space-3);
+        border-radius: var(--fluko-admin-radius-tile);
+        background: var(--fluko-admin-surface-soft);
+    }
+
+    .fluko-facts dt {
+        font-size: var(--fluko-admin-font-size-xs);
+        line-height: 1.6;
+    }
+
+    .fluko-facts dd {
+        font-size: 13.5px;
+    }
+
+    // Space on both sides: the facts tile right below has no margin of its own.
+    .fluko-admin__message {
+        margin: 14px 0;
+        padding: var(--fluko-admin-space-3);
+        border-radius: var(--fluko-admin-radius-tile);
+        font-size: var(--fluko-admin-font-size-sm);
+    }
+
+    .fluko-admin__message p {
+        margin: 0 0 10px;
+    }
+
+    .fluko-admin__message p:last-child {
+        margin-block-end: 0;
+    }
+
+    .fluko-btn {
+        width: 100%;
+        min-height: 38px;
+        font-size: var(--fluko-admin-font-size-sm);
+    }
+}
+
+.fluko-admin .fluko-admin__box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-block-end: var(--fluko-admin-space-3);
+}
+
+.fluko-admin .fluko-admin__box-amount {
+    margin: 0 0 var(--fluko-admin-space-3);
+    font-family: var(--fluko-brand-font-display);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    small {
+        display: block;
+        margin-block-start: var(--fluko-admin-space-1);
+        color: var(--fluko-admin-text-muted);
+        font-family: var(--fluko-brand-font-text);
+        font-size: var(--fluko-admin-font-size-sm);
+        font-weight: 400;
+    }
+}
+
+.fluko-admin .fluko-admin__box-section {
+    margin: 14px 0 0;
+}
+
+.fluko-admin .fluko-admin__box-label {
+    margin-block-end: 6px;
+}
+
+.fluko-admin .fluko-admin__box-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0 10px;
+        margin: 0;
+    }
+
+    b {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    span {
+        color: var(--fluko-admin-text-muted);
+        font-size: var(--fluko-admin-font-size-xs);
+    }
+}
+
+.fluko-admin .fluko-admin__box-actions {
+    display: grid;
+    gap: var(--fluko-admin-space-2);
+    margin-block-start: 14px;
+
+    form {
+        margin: 0;
+    }
+}
+
+.fluko-admin .fluko-admin__box-foot {
+    margin: 10px 0 0;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-xs);
+    text-align: center;
+}
+
+// Wide layouts fold into one column before the phone breakpoint.
+
+@media (max-width: 1100px) {
+    .fluko-admin .fluko-admin__columns,
+    .fluko-admin .fluko-admin__with-toc,
+    .fluko-admin .fluko-admin__split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fluko-admin .fluko-admin__toc {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--fluko-admin-space-1);
+
+        a {
+            padding: 7px var(--fluko-admin-space-3);
+            border: 1px solid var(--fluko-admin-line);
+            border-radius: var(--fluko-brand-radius-pill);
+            font-size: var(--fluko-admin-font-size-sm);
+        }
+    }
+}
+
+// Narrow screens: hero in one column, tables turn into cards.
+
+@media (max-width: 782px) {
+    .fluko-admin {
+        padding: var(--fluko-admin-space-3);
+    }
+
+    .fluko-admin .fluko-admin__hero {
+        padding: 20px;
+    }
+
+    .fluko-admin .fluko-admin__card {
+        padding: var(--fluko-admin-space-4);
+    }
+
+    // 16px keeps iOS from zooming into a focused field.
+    .fluko-admin .fluko-field {
+        font-size: var(--fluko-admin-font-size-md);
+    }
+
+    .fluko-admin .fluko-admin__bar {
+        align-items: stretch;
+
+        // Long translations wrap to a second row instead of hiding a tab
+        // behind a scroll the user cannot see.
+        .fluko-admin__tabs {
+            flex-wrap: wrap;
+            width: 100%;
+            border-radius: var(--fluko-admin-radius-inner);
+        }
+
+        .fluko-admin__tabs a {
+            flex: 1 1 auto;
+            justify-content: center;
+            padding-inline: var(--fluko-admin-space-2);
+            font-size: var(--fluko-admin-font-size-xs);
+        }
+    }
+
+    .fluko-admin .fluko-admin__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fluko-admin .fluko-checks > li {
+        grid-template-columns: 12px minmax(0, 1fr);
+    }
+
+    .fluko-admin .fluko-checks__action {
+        grid-column: 2;
+        grid-row: auto;
+        margin-block-start: 6px;
+    }
+
+    .fluko-admin .fluko-rows--pairs {
+        thead {
+            display: none;
+        }
+
+        tr {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) fit-content(60%);
+            gap: 2px var(--fluko-admin-space-3);
+            padding-block: var(--fluko-admin-space-3);
+            border-block-start: 1px solid var(--fluko-admin-line);
+        }
+
+        td {
+            padding: 0;
+            border: 0;
+            text-align: start;
+        }
+
+        td:nth-child(2) {
+            grid-row: 2;
+            color: var(--fluko-admin-text-muted);
+            font-size: var(--fluko-admin-font-size-sm);
+        }
+
+        td:nth-child(3) {
+            grid-column: 2;
+            grid-row: 1;
+            text-align: end;
+        }
+
+        td:nth-child(4) {
+            grid-column: 2;
+            grid-row: 2;
+            text-align: end;
+        }
+
+        .fluko-badge {
+            padding-block: 4px;
+            line-height: 1.3;
+            text-align: start;
+            white-space: normal;
+        }
+    }
+
+    .fluko-admin .fluko-admin__savebar {
+        bottom: var(--fluko-admin-space-2);
+        padding-inline-start: var(--fluko-admin-space-4);
+        border-radius: 22px;
+    }
+
+    .fluko-admin .fluko-scroll--framed {
+        border: 0;
+    }
+
+    .fluko-admin .fluko-table {
+        border: 0;
+
+        thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        tr {
+            display: block;
+            margin-block-end: var(--fluko-admin-space-3);
+            padding: var(--fluko-admin-space-3);
+            border: 1px solid var(--fluko-admin-line);
+            border-radius: var(--fluko-admin-field-radius);
+        }
+
+        tbody,
+        td {
+            display: block;
+            width: 100%;
+        }
+
+        td {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--fluko-admin-space-3);
+            padding: var(--fluko-admin-space-1) 0;
+            border: 0;
+            text-align: end;
+            overflow-wrap: anywhere;
+        }
+
+        td::before {
+            flex: none;
+            color: var(--fluko-admin-text-muted);
+            font-weight: 600;
+            text-align: start;
+            content: attr(data-label);
+        }
+    }
+}
+
+@media (forced-colors: active) {
+    .fluko-admin :focus-visible {
+        outline-color: Highlight;
+    }
+
+    .fluko-admin .fluko-admin__tabs a[aria-current="page"] {
+        outline: 2px solid CanvasText;
+        outline-offset: -2px;
+    }
+
+    .fluko-admin .fluko-check__input {
+        appearance: auto;
+    }
+
+    // Forced colours drop backgrounds, so the meter keeps a frame and a
+    // system-coloured bar.
+    .fluko-admin .fluko-meter__track {
+        border: 1px solid CanvasText;
+    }
+
+    .fluko-admin .fluko-meter__bar {
+        background: Highlight;
+        forced-color-adjust: none;
+    }
+
+    // Drawn with backgrounds only, so forced colors would erase the switch
+    // and the checked segment: system colours draw them instead.
+    .fluko-admin .fluko-switch input {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        forced-color-adjust: none;
+    }
+
+    .fluko-admin .fluko-switch input::before {
+        top: 2px;
+        left: 2px;
+        background: CanvasText;
+        box-shadow: none;
+    }
+
+    .rtl .fluko-admin .fluko-switch input::before {
+        right: 2px;
+        left: auto;
+    }
+
+    .fluko-admin .fluko-switch input:checked {
+        border-color: Highlight;
+        background: Highlight;
+    }
+
+    .fluko-admin .fluko-switch input:checked::before {
+        background: HighlightText;
+    }
+
+    .fluko-admin .fluko-switch input:disabled {
+        border-color: GrayText;
+        opacity: 1;
+    }
+
+    .fluko-admin .fluko-switch input:disabled::before {
+        background: GrayText;
+    }
+
+    .fluko-admin .fluko-segment {
+        border: 1px solid CanvasText;
+    }
+
+    .fluko-admin .fluko-segment input:checked + span {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    .fluko-admin .fluko-status::before {
+        forced-color-adjust: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fluko-admin * {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}

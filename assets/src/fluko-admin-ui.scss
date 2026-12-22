@@ -1,0 +1,4 @@
+// Shared Fluko admin components, registered once for all Fluko plugins under
+// the fluko-admin-ui handle. The source is shared/design/admin-ui.scss in the
+// workshop, copied by bin/new-plugin; edit it there, not here.
+@use "styles/admin-ui";
