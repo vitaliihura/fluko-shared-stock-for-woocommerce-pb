@@ -87,11 +87,10 @@ final class Reservations implements Module
         // for products that have left the cart since.
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- holds are never cached.
         $wpdb->query($wpdb->prepare(
-            "DELETE holds FROM {$wpdb->wc_reserved_stock} holds
-             INNER JOIN %i members ON members.product_id = holds.product_id
-             WHERE holds.order_id = %d",
-            PoolRepository::membersTable(),
+            "DELETE FROM {$wpdb->wc_reserved_stock}
+             WHERE order_id = %d AND product_id IN ( SELECT product_id FROM %i )",
             $order->get_id(),
+            PoolRepository::membersTable(),
         ));
         $this->placing = ['order' => $order->get_id(), 'left' => $left];
 

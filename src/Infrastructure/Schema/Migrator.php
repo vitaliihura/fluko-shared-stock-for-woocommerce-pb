@@ -58,7 +58,10 @@ final class Migrator implements Module
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a named lock is not data.
         $acquired = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', self::LOCK));
 
-        if ((string) $acquired !== '1') {
+        // Only 0 means that another request holds the lock. A database without
+        // named locks answers something else, SQLite says '1=1'. The steps are
+        // safe to repeat, so they run there without a lock.
+        if ((string) $acquired === '0') {
             return;
         }
 

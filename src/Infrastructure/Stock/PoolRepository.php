@@ -296,6 +296,12 @@ final class PoolRepository
     {
         global $wpdb;
 
+        // SQLite has no named locks. MySQL has to answer 1: it says 0 for a
+        // busy pool and NULL for an error, and neither may pass for a lock.
+        if (self::isSqlite()) {
+            return true;
+        }
+
         return (string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, %d)', self::lockName($poolId), self::LOCK_TIMEOUT)) === '1';
     }
 
@@ -304,6 +310,14 @@ final class PoolRepository
         global $wpdb;
 
         $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', self::lockName($poolId)));
+    }
+
+    /**
+     * Demo and test sites, WordPress Playground among them, run on SQLite.
+     */
+    private static function isSqlite(): bool
+    {
+        return defined('DB_ENGINE') && DB_ENGINE === 'sqlite';
     }
 
     private static function lockName(int $poolId): string
@@ -424,6 +438,12 @@ final class PoolRepository
 
         $list = implode(',', $ids);
 
+        if (self::isSqlite()) {
+            return $this->writeTableByTable($poolId, $after, $stockCases, $mirrorCases, $list)
+                ? new PoolChange($before, $after, $rewritten)
+                : null;
+        }
+
         // One statement, so a crash never leaves the pool and the mirrors
         // half written. The stock moves by a difference: a sale that lands
         // between the read above and this write is kept and absorbed by the
@@ -446,5 +466,33 @@ final class PoolRepository
         // phpcs:enable
 
         return $written === false ? null : new PoolChange($before, $after, $rewritten);
+    }
+
+    /**
+     * SQLite cannot change several tables with one statement. The stock goes
+     * first: if it fails, nothing has been counted and the next try starts
+     * from the same numbers.
+     *
+     * @param string $stockCases  Prepared WHEN branches by product id.
+     * @param string $mirrorCases Prepared WHEN branches by product id.
+     * @param string $list        Integer product ids.
+     */
+    private function writeTableByTable(int $poolId, float $after, string $stockCases, string $mirrorCases, string $list): bool
+    {
+        global $wpdb;
+
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- the cases are prepared by the caller, the ids are integers.
+        return $wpdb->query(
+            "UPDATE {$wpdb->postmeta}
+             SET meta_value = CAST(ROUND(meta_value + CASE post_id {$stockCases} ELSE 0 END) AS SIGNED)
+             WHERE meta_key = '_stock' AND post_id IN ({$list})",
+        ) !== false
+            && $wpdb->query($wpdb->prepare(
+                "UPDATE %i SET mirror = CASE product_id {$mirrorCases} ELSE mirror END WHERE pool_id = %d AND product_id IN ({$list})",
+                self::membersTable(),
+                $poolId,
+            )) !== false
+            && $wpdb->query($wpdb->prepare('UPDATE %i SET quantity = %f WHERE id = %d', self::poolsTable(), $after, $poolId)) !== false;
+        // phpcs:enable
     }
 }
